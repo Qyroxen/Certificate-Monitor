@@ -1,26 +1,21 @@
+
 package main
 
 import (
 	"fmt"
 	"os"
+	"time"
 )
 
-// certificate_monitor - Monitor SSL/TLS certs
-func certificate_monitor(path string) {
-	fmt.Println("========================================")
-	fmt.Println("  Certificate-Monitor")
-	fmt.Println("  Monitor SSL/TLS certs")
-	fmt.Println("========================================")
-	fmt.Println()
-	fmt.Println("Target:", path)
-	fmt.Println("Processing...")
-	fmt.Println("Done!")
-}
-
 func main() {
-	path := "."
-	if len(os.Args) > 1 {
-		path = os.Args[1]
+	if len(os.Args) < 2 {
+		fmt.Println("usage: Certificate-Monitor <file-or-dir>")
+		os.Exit(1)
 	}
-	certificate_monitor(path)
+	fi, err := os.Stat(os.Args[1])
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	fmt.Printf("name=%s size=%d modified=%s\n", fi.Name(), fi.Size(), fi.ModTime().Format(time.RFC3339))
 }
